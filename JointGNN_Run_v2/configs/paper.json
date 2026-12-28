@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "e1": {
+    "atlas_max_n": 7,
+    "prefix_max": 4,
+    "recovery_max_t": 5,
+    "demand_max_d": 7,
+    "host_max_len": 10,
+    "state_limit": 5000,
+    "stability_limit": 256
+  },
+  "neural": {
+    "seeds": [0, 1, 2, 3, 4],
+    "val_D": 11,
+    "slacks": [0, 1, 3],
+    "extrapolate": [16, 24],
+    "variants": ["leaf", "tree0", "tree1", "tree2", "tree3"],
+    "state": 64,
+    "hidden": 128,
+    "message": 16,
+    "epochs": 300,
+    "batch": 16,
+    "patience": 30,
+    "lr": 0.001,
+    "gradient_clip": 5.0,
+    "supervision_weight": 1.0,
+    "baseline_decay": 0.95,
+    "timing_warmup": 20,
+    "timing_repeats": 100
+  },
+  "e4": {"seed": 0, "bootstrap": 2000}
+}

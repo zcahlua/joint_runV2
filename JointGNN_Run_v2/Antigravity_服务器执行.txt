@@ -1,0 +1,13 @@
+执行范围为第二、三步首批开发实验。只在我恢复服务器连接并交付此任务后执行。禁止打开正式测试、启动扩展队列或联合训练。
+
+目标是拿到真实图等待价值、W/F 单层代价、冻结执行器后的路由学习和 D4 执行器诊断四组独立结果。使用随附的 JointGNN_Run_v2.zip 和同名 .sha256 校验文件。先阅读包内 README.md 与 PROTOCOL.md。不要调用原版 E1–E4 总入口、785 份拟合矩阵或旧 T/Q 训练驱动。
+
+一、先检查 lhu-supgpu02 已分配资源、所有相关窗口与任务、调度器、nvidia-smi、磁盘和已有运行回执。所有助手作业合计同时最多一张物理 GPU。已有 GPU 作业时，只推进独立 CPU 项目。使用已有 gnn270 或兼容环境，不改环境、不安装、不联网下载数据、不停止别的作业、不覆写旧目录。已有本包同任务时继续观察，不重复启动。不读取原封存测试分数或逐例记录。
+
+二、在独立工作目录核验 sha256sum -c JointGNN_Run_v2.zip.sha256。新包解压用 unzip -n JointGNN_Run_v2.zip，进入 JointGNN_Run_v2 目录。已有同版本时原地续跑，设置 PYTHON_BIN 为环境内 Python 绝对路径、JOINT_RUNS 为本包独立的结果目录。执行 bash run.sh verify 和 bash run.sh plan。CPU 入口用 bash run.sh preflight --part cpu 检查隔离环境。请勿复用旧版结果目录。校验失败保留报错，不绕过保护。
+
+三、只查找该项目已有数据缓存。ZINC_JSON 指向旧版有来源元数据的 zinc.jsonl，或 ZINC_PYG 指向可信的含 subset/processed/val.pt 的根目录，二选一。TU_ROOT 可指向既有 MUTAG、PROTEINS、COLLAB 原始文本根目录。有输入时执行 bash queue.sh cpu。主验证成功且训练数据可用时自动运行 --exclude-train。使用单独划分文件时设置 ZINC_JSON 为验证集、ZINC_TRAIN_JSON 为训练集。没有某种数据时记录缺口，继续其他任务，不拿合成图替代真实数据。若只能找到旧 E4 得分汇总，不能据此还原匿名历史。
+
+四、仅在获得一张可用的物理 GPU 后设置或保留唯一 CUDA_VISIBLE_DEVICES，使用分配的长期会话顺序执行 bash queue.sh gpu。每项训练须先通过对应小跑。计时因显存停下时，队列会继续独立模块，保留非零退出码。先确认已执行的模块，不重复启动。若 CPU 已有 COLLAB 数据且单卡资源允许，补 bash run.sh profile --tu "$TU_ROOT" --collection COLLAB --nodes 128。对任何数值不变量、来源、文件摘要或锁错误保留原记录，停止受影响模块，并继续其他独立授权模块。不得擅改阈值、模型、标签、预算和种子。
+
+五、同时报告 best 和 final 的验证差值、balanced 对照、探索统计及执行器的排序和阈值偏移。运行 bash run.sh status 和 bash run.sh collect，报告 development-*.zip 的服务器路径和 SHA-256。只汇报已完成的开发集和诊断统计、各阶段耗时、GPU 型号、未完成清单、首条失败信息及后续所需资源。原始记录和权重留在原地。不要使用 --open-test、--include-test、queue.sh expand 或 joint 命令，不向外部服务发送结果。
